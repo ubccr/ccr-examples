@@ -50,7 +50,7 @@ Open a browser window to our [OnDemand portal](https://ondemand.ccr.buffalo.edu)
 and start a session with at least one GPU requested.  The first GPU will be
 used for VirtualGL graohics acceleration.  
 > [!NOTE]
-> If you request more than one GUI see the [CUDA section below](#graphics-acceleration-and-cuda-with-multiple-gpus)
+> If you request more than one GPU see the [CUDA section below](#graphics-acceleration-and-cuda-with-multiple-gpus)
 
 For example:
 
@@ -89,11 +89,11 @@ export VGL_DISPLAY="$(ls -d /sys/bus/pci/devices/$(nvidia-smi --query-gpu=gpu_bu
 glxspheres64
 ```
 
-Whereas running glxspheres64 with "vglrun" should generate over 260 frames per
-second:
+> [!NOTE]
+> Whereas running glxspheres64 with "vglrun" should generate over 260 frames per second:
 
 ```bash
-vglrun glxspheres64 
+vglrun glxspheres64
 ```
 
 Set "PROJECTS_DIR" to the path to your projects directory

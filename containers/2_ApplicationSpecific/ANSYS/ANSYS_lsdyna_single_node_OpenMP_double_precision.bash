@@ -13,7 +13,7 @@
 #SBATCH --account=[SlurmAccountName]
 
 ##   Job runtime limit. Format- dd-hh:mm:ss
-#SBATCH --time=14:00:00
+#SBATCH --time=00:10:00
 
 ##   Refer to DOCUMENTATION for details on the next three directives
 
@@ -27,29 +27,27 @@
 #SBATCH --cpus-per-task=16
 
 ##   Specify real memory required per node. Default units are megabytes
-#SBATCH --mem=128000
+#SBATCH --mem=24000
 
 # set the path ot your projects directory
 export PROJECTS_DIR="/projects/academic/[YourGroupName]"
 
-if ! [ -d "VM-LSDYNA-EMAG-001" ]
+## Note: This ANSYS example is: VM-LSDYNA-IMPACT-002
+## Tensile Elastic Wave Analysis in a 3D Split-Hopkinson Pressure Bar
+##
+## ref:
+##   https://ansyshelp.ansys.com/public/account/secured?returnURL=%2Fpublic%2FViews%2FSecured%2Fcorp%2Fv261%2Fen%2Flsdyna_vm%2Fvm-lsdyna-impact-002.html
+##
+if ! [ -d "VM-LSDYNA-IMPACT-002" ]
 then
-  unzip "VM-LSDYNA-EMAG-001.zip"
+  unzip "VM-LSDYNA-IMPACT-002.zip"
 fi
-cd "VM-LSDYNA-EMAG-001"
+cd "VM-LSDYNA-IMPACT-002"
 
 ##  Replace with your model file name
-MODEL="i_team3_richardson.k"
+MODEL="SHPB_main.k"
 
-##  For single precision use this
-#apptainer run --nv --no-env=XDG_DATA_DIRS --writable-tmpfs \
-# --bind "/util":"/util","/scratch":"/scratch" \
-# --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
-# --bind "/util/software/licenses/ansyslmd.ini":"/opt/ansys_inc/shared_files/licensing/ansyslmd.ini":ro \
-# /util/software/containers/x86_64/ANSYS-2026_R1-x86_64.sif \
-# lsdyna ncpu=-${SLURM_JOB_CPUS_PER_NODE} i="${MODEL}"
-
-##  For double precision use this, uncommenting the next line and commenting out the line above
+## LSDYNA in double precision
 apptainer run --nv --no-env=XDG_DATA_DIRS --writable-tmpfs \
  --bind "/util":"/util","/scratch":"/scratch" \
  --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
@@ -58,4 +56,3 @@ apptainer run --nv --no-env=XDG_DATA_DIRS --writable-tmpfs \
  lsdyna -dp ncpu=-${SLURM_JOB_CPUS_PER_NODE} i="${MODEL}"
 
 echo 'all done'
-
