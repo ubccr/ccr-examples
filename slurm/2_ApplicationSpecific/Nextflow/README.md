@@ -25,6 +25,8 @@ Both configurations can be modified according to your use case.
 > [!Important]
 > Replace the placeholder Slurm cluster, account, partition, and QOS values in the configuration files before using them with values appropriate for your CCR account. Refer to the [placeholder section](https://github.com/ubccr/ccr-examples#placeholders) of this repository for more information.
 
+#### CCR-specifc Slurm Configuration
+
 To overview the fundamentals; the `slurm` executor and desired Slurm job parameters can be selected in a Nextflow process using directives inside the configuration file:
 
 ```groovy
@@ -47,6 +49,7 @@ process {
     clusterOptions = '--cluster=[cluster] --partition=[partition] --qos=[qos] --account=[SlurmAccountName]'
 }
 ```
+#### CCR-specific Container Configuration
 
 For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Add the following Apptainer settings to the configuration file before defining the Slurm executor and resource requirements:
 
