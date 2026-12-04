@@ -1,7 +1,7 @@
 nextflow.enable.dsl=2
 
 process CONTAINER_TEST {
-    container 'docker://ubuntu:22.04'
+    container 'docker://ubuntu:26.04'
 
     output:
     path 'container-output.txt'
