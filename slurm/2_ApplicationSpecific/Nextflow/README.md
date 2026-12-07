@@ -1,4 +1,4 @@
-# Basic Nextflow Workflows
+# CCR Configured Nextflow Workflows
 
 This documentation demonstrates how to configure Nextflow to submit workflow processes to Slurm on CCR's clusters.
 
@@ -12,13 +12,13 @@ The examples are elementary and are meant to demonstrate CCR-specific configurat
 - `container.config` - Slurm and Apptainer configuration used for the initial container test.
 
 > [!Important]
-> Nextflow should be launched from within a Slurm allocation rather than directly from a login node.
+> Nextflow should be launched from within a Slurm allocation via an interactive or batch job rather than directly from a login node.
 
 ### Nextflow Configuration Files
 
-The provided [nextflow.config](nextflow.config) and [container.config](container.config) files are basic examples for running Nextflow workflows on CCR compute nodes using the Slurm executor. Nextflow processes are submitted as individual Slurm jobs based on the executor and resource settings defined in these configuration files.
+The provided [`nextflow.config`](nextflow.config) and [`container.config`](container.config) files are basic examples for running Nextflow workflows on CCR compute nodes using the Slurm executor. Nextflow processes are submitted as individual Slurm jobs based on the executor and resource settings defined in these configuration files.
 
-The [container.config](container.config) file is a modified version of [nextflow.config](nextflow.config) that includes Apptainer-specific requirements necessary for using containers on CCR compute nodes.
+The [`container.config`](container.config) file is a modified version of [`nextflow.config`](nextflow.config) that includes Apptainer-specific requirements necessary for using containers on CCR compute nodes.
 
 Both configurations can be modified according to your use case.
 
@@ -27,7 +27,7 @@ Both configurations can be modified according to your use case.
 
 #### CCR-specifc Slurm Configuration
 
-To overview the fundamentals; the `slurm` executor and desired Slurm job parameters can be selected in a Nextflow process using directives inside the configuration file:
+To overview; the `slurm` executor and desired Slurm job parameters can be selected in a Nextflow process using directives inside the configuration file:
 
 ```groovy
 process {
@@ -55,13 +55,13 @@ For Nextflow workflows that use containers on CCR, Apptainer must be enabled and
 
 ```
 apptainer.enabled = true
-apptainer.cacheDir = '/projects/academic/[YourGroupName]/[CCRUsername]/NextFlow/cache'
+apptainer.cacheDir = '/projects/academic/[YourGroupName]/[CCRUsername]/Nextflow/cache'
 ```
 OR
 ```groovy
 apptainer {
     enabled = true
-    cacheDir = '/projects/academic/[YourGroupName]/[CCRUsername]/cache'
+    cacheDir = '/projects/academic/[YourGroupName]/[CCRUsername]/Nextflow/cache'
 }
 ```
 
@@ -71,7 +71,7 @@ apptainer {
 
 ## CCR Software Modules
 
-Nextflow is available through CCR's software module system. Use the `module spider` command to see all available versions. Then load the version you'd like to use with the `module load` command.
+Nextflow is available through CCR's software module system. Use the `module spider` command to see all available versions. Then load the version you'd like to use with the `module load` command. Refer to the [software module documentation](https://docs.ccr.buffalo.edu/en/latest/software/module-commands/) for more information.
 
 ```
 module spider nextflow
@@ -95,10 +95,10 @@ process PYTHON_VERSION {
 ```
 
 >[!NOTE]
-> Some software modules require prerequisite modules to be loaded first. Use the `module spider [software/version]` command to check module dependencies. Refer to the [software module documentation](https://docs.ccr.buffalo.edu/en/latest/software/module-commands/) for more information.
+> Some software modules require prerequisite modules to be loaded first. Use the `module spider [software/version]` command to check module dependencies.
 
 ## Using the examples
 
-Detailed workflows can be found in the [EXAMPLES.md](EXAMPLES.md) file of running Nextflow processes using interactive, batch jobs, containers, or directly via compute nodes.
+Detailed workflows can be found in the [EXAMPLES.md](EXAMPLES.md) file of running Nextflow processes using interactive, batch jobs, ow within containers.
 
 These examples focus on CCR-specific setup for running basic Nextflow processes with Slurm and Apptainer. For detailed information about writing Nextflow workflows, process directives, channels, executors, configuration files, and container support, refer to the official [Nextflow documentation](https://www.nextflow.io/docs/latest/).
