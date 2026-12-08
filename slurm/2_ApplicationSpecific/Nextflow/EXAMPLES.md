@@ -10,6 +10,9 @@ If you need to monitor or interact with the workflow while it is running, an int
 salloc --cluster=[cluster] --partition=[partition] --qos=[qos] --account=[SlurmAccountName] --time=01:00:00
 ```
 
+> [!NOTE]
+> Align your time request with the total hours you're requesting in the [Nextflow configuration file](./nextflow.config).
+
 Sample output:
 ```
 salloc: Pending job allocation [JobID]
@@ -20,10 +23,10 @@ salloc: Nodes [NodeID] are ready for job
 CCRusername@[NodeID]:~$
 ```
 
-Once connected to the compute node, load the Nextflow module:
+Once connected to the compute node, load the Nextflow module version you'd like to use:
 
 ```bash
-module load nextflow/25.10.2
+module load nextflow/[version]
 ```
 
 You can then launch the provided workflow ([`main.nf`](./main.nf)) from the compute node:
@@ -32,13 +35,13 @@ You can then launch the provided workflow ([`main.nf`](./main.nf)) from the comp
 nextflow run main.nf
 ```
 
-Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](./nextflow.config).
+Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](./nextflow.config) which spawns additional jobs.
 
 ## Batch Job
 
 For workflows that do not require interaction, you can launch Nextflow using a Slurm batch job.
 
-A bash script ([`nextflow.bash`](./nextflow.bash)) is provided which launches the provided Nextflow wokflow ([`main.nf`](./main.nf)) using the job's resources. Individual Nextflow processes are submitted to Slurm according to the executor and resource settings defined in [`nextflow.config`](./nextflow.config).
+A bash script ([`nextflow.bash`](./nextflow.bash)) is provided which launches the provided Nextflow wokflow ([`main.nf`](./main.nf)) using the job's resources. Individual Nextflow processes are submitted to Slurm according to the executor and resource settings defined in [`nextflow.config`](./nextflow.config) which spawns additional jobs.
 
 Submit the script from a login node with:
 
@@ -63,7 +66,7 @@ process CONTAINER_TEST {
 }
 ```
 
-For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README](./README.md#ccr-specific-container-configuration)'s container section to update your configuration files accordingly.
+For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README's](./README.md#ccr-specific-container-configuration) container section to update your configuration files accordingly.
 
 > [!IMPORTANT]
 > Apptainer is not available on the CCR login nodes and the compile nodes may not provide enough resources for you to build a container.  We recommend requesting an interactive job on a compute node to conduct this build process.<br/>
@@ -84,13 +87,13 @@ salloc: Nodes [NodeID] are ready for job
 CCRusername@[NodeID]:~$
 ```
 
-Once allocated and configured, launch the provided container workflow with the container configuration file:
+Once allocated and configured, launch the provided container workflow ([`container-test.nf`](./container-test.nf)) with the container configuration file ([`container.config`](./container.config)):
 
 ```
 nextflow run container-test.nf -c container.config
 ```
 
 > [!NOTE]
-> For local or custom containers, images should be stored in a location accessible from the compute nodes, preferably within your project space. Make sure the container includes the shell and software required by the Nextflow process.
+> Container images should be stored in a location accessible from the compute nodes, preferably within your project space. Make sure the container includes the shell and software required by the Nextflow process. Select resource settings in [`container.config`](./container.config) according to the requirements of your container.
 
 For more information, refer to the [CCR Configured Nextflow Workflows README](./README.md).

@@ -16,7 +16,7 @@ The examples are elementary and are meant to demonstrate CCR-specific configurat
 
 ### Nextflow Configuration Files
 
-The provided [`nextflow.config`](nextflow.config) and [`container.config`](container.config) files are basic examples for running Nextflow workflows on CCR compute nodes using the Slurm executor. Nextflow processes are submitted as individual Slurm jobs based on the executor and resource settings defined in these configuration files.
+The provided [`nextflow.config`](nextflow.config) and [`container.config`](container.config) files are basic examples for running Nextflow workflows on CCR compute nodes using the Slurm executor. Nextflow processes are submitted as individual Slurm jobs based on the resource settings defined in these configuration files.
 
 The [`container.config`](container.config) file is a modified version of [`nextflow.config`](nextflow.config) that includes Apptainer-specific requirements necessary for using containers on CCR compute nodes.
 
@@ -77,7 +77,7 @@ module spider nextflow
 module load nextflow/[version]
 ```
 
-To load additional CCR software modules within a Nextflow process, edit the Nextflow script (`.nf` file) and include the `module` directive.
+To load additional CCR software modules within a Nextflow process, edit your Nextflow script (`.nf` file) and include the `module` directive.
 
 For example:
 

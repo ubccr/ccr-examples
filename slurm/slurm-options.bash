@@ -62,6 +62,9 @@
 ## with network bandwidth and sharing the node is causing problems for your job.  
 #SBATCH --exclusive
 
+## Allow Slurm to requeue the job in case of a failure or preemption
+#SBATCH --requeue
+
 ## Use snodes command to see node tags used to allow for requesting specific types of hardware
 ## such as specific GPUs, CPUs, high speed networks, or rack locations.
 #SBATCH --constraint=[Slurm tag]
