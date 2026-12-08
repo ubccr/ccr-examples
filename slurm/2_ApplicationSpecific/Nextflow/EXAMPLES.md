@@ -1,13 +1,23 @@
 # NextFlow Workflows
 
-This documentation provides example Nextflow workflows that can be executed through an interactive job, submitted as batch jobs, or run with containers. This file extends the [CCR Configured Nextflow Workflows README](../README.md). For more information, please refer to it. 
+This documentation provides example Nextflow workflows that can be executed through an interactive job, submitted as batch jobs, or run with containers. This file extends the [CCR Configured Nextflow Workflows README](./README.md). For more information, please refer to it. 
 
 ## Interactive Job
 
 If you need to monitor or interact with the workflow while it is running, an interactive job is recommended. To launch Nextflow interactively, first request an interactive Slurm job with limited resources from a login node:
 
 ```bash
-salloc --clusters=[cluster] --partition=[partition] --qos=[qos] --account=[SlurmAccountName] --mem=4GB --time=01:00:00 --no-shell
+salloc --cluster=[cluster] --partition=[partition] --qos=[qos] --account=[SlurmAccountName] --time=01:00:00
+```
+
+Sample output:
+```
+salloc: Pending job allocation [JobID]
+salloc: job [JobID] queued and waiting for resources
+salloc: job [JobID] has been allocated resources
+salloc: Granted job allocation [JobID]
+salloc: Nodes [NodeID] are ready for job
+CCRusername@[NodeID]:~$
 ```
 
 Once connected to the compute node, load the Nextflow module:
@@ -16,19 +26,19 @@ Once connected to the compute node, load the Nextflow module:
 module load nextflow/25.10.2
 ```
 
-You can then launch the provided workflow from the compute node:
+You can then launch the provided workflow ([`main.nf`](./main.nf)) from the compute node:
 
 ```bash
 nextflow run main.nf
 ```
 
-Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](../nextflow.config).
+Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](./nextflow.config).
 
 ## Batch Job
 
 For workflows that do not require interaction, you can launch Nextflow using a Slurm batch job.
 
-A bash script ([`nextflow.bash`](../nextflow.bash)) is provided which launches the provided Nextflow wokflow ([`main.nf`](../main.nf)) using the job resources. Individual Nextflow processes are submitted to Slurm according to the executor and resource settings defined in [`nextflow.config`](../nextflow.config).
+A bash script ([`nextflow.bash`](./nextflow.bash)) is provided which launches the provided Nextflow wokflow ([`main.nf`](./main.nf)) using the job's resources. Individual Nextflow processes are submitted to Slurm according to the executor and resource settings defined in [`nextflow.config`](./nextflow.config).
 
 Submit the script from a login node with:
 
@@ -38,7 +48,7 @@ sbatch nextflow.bash
 
 ## Running Containerized Processes
 
-Nextflow can run processes inside Apptainer containers on CCR compute nodes. A Nextflow process can specify a local container image using the `container` directive.
+Nextflow can run processes inside containers on CCR compute nodes. A Nextflow process can specify a local container image using the `container` directive.
 
 For example:
 
@@ -53,7 +63,7 @@ process CONTAINER_TEST {
 }
 ```
 
-For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README](../README.md#CCR-specific Container Configuration) container section to update your configuration files accordingly.
+For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README](./README.md#ccr-specific-container-configuration)'s container section to update your configuration files accordingly.
 
 > [!IMPORTANT]
 > Apptainer is not available on the CCR login nodes and the compile nodes may not provide enough resources for you to build a container.  We recommend requesting an interactive job on a compute node to conduct this build process.<br/>
@@ -81,4 +91,6 @@ nextflow run container-test.nf -c container.config
 ```
 
 > [!NOTE]
-> For local containers, images should be stored in a location accessible from the compute nodes, preferably within your project space. Make sure the container includes the shell and software required by the Nextflow process.
+> For local or custom containers, images should be stored in a location accessible from the compute nodes, preferably within your project space. Make sure the container includes the shell and software required by the Nextflow process.
+
+For more information, refer to the [CCR Configured Nextflow Workflows README](./README.md).

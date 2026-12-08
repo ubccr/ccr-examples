@@ -27,7 +27,7 @@ Both configurations can be modified according to your use case.
 
 #### CCR-specifc Slurm Configuration
 
-To overview; the `slurm` executor and desired Slurm job parameters can be selected in a Nextflow process using directives inside the configuration file:
+The `slurm` executor and desired Slurm job parameters can be selected in a Nextflow process using directives inside the configuration file:
 
 ```groovy
 process {
@@ -66,8 +66,7 @@ apptainer {
 ```
 
 > [!NOTE]
-> Apptainer is not available on the CCR login nodes. Request an [interactive job](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission) on a compute node to utilize Apptainer.
-> Container images and Apptainer cache must be stored in locations accessible from these compute nodes. Make sure the container includes the shell and software required by the Nextflow process.  If your workflow pulls or caches container images, set the Apptainer cache directory to a location with sufficient storage rather than using your home directory.
+> Apptainer is not available on the CCR login nodes. Request an [interactive job](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission) on a compute node to utilize Apptainer. Refer to our [container documentation](https://docs.ccr.buffalo.edu/en/latest/howto/containerization/) for more information.
 
 ## CCR Software Modules
 
@@ -99,6 +98,6 @@ process PYTHON_VERSION {
 
 ## Using the examples
 
-Detailed workflows can be found in the [EXAMPLES.md](EXAMPLES.md) file of running Nextflow processes using interactive, batch jobs, ow within containers.
+Multiple workflows can be found in the [EXAMPLES.md](EXAMPLES.md) file for running Nextflow processes using interactive, batch jobs, or within containers.
 
-These examples focus on CCR-specific setup for running basic Nextflow processes with Slurm and Apptainer. For detailed information about writing Nextflow workflows, process directives, channels, executors, configuration files, and container support, refer to the official [Nextflow documentation](https://www.nextflow.io/docs/latest/).
+These examples focus on CCR-specific setup for running basic Nextflow processes with Slurm and Apptainer. For detailed information about writing Nextflow workflows, configuration files, channels, etc. refer to the official [Nextflow documentation](https://www.nextflow.io/docs/latest/).
