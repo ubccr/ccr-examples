@@ -78,12 +78,12 @@ module spider nextflow
 module load nextflow/[version]
 ```
 
-To load additional CCR software modules within a Nextflow process, edit your Nextflow script (`.nf` file) and include the `module` directive.
+To load additional CCR software modules within a Nextflow process, edit your Nextflow script (`.nf` file) and include the `module` directive followed by the module name.
 
 For example:
 
 ```nextflow
-process PYTHON_VERSION {
+process PROCESS_NAME {
     module 'gcccore/11.2.0'
     module 'python/3.9.6'
 
