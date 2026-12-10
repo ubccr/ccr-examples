@@ -2,10 +2,10 @@
 
 CCR provides four Slurm example scripts to run LSDYNA from our ANSYS container build.
 
-[ANSYS_lsdyna_single_node_OpenMP_single_precision.bash]curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/[ANSYS_lsdyna_single_node_OpenMP_single_precision.bash)  
-[ANSYS_lsdyna_single_node_OpenMP_double_precision.bash]curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_OpenMP_double_precision.bash)  
-[ANSYS_lsdyna_single_node_MPI_single_precision.bash]curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_MPI_single_precision.bash)  
-[ANSYS_lsdyna_single_node_MPI_double_precision.bash](curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/[ANSYS_lsdyna_single_node_MPI_double_precision.bash)  
+[ANSYS_lsdyna_single_node_OpenMP_single_precision.bash](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/[ANSYS_lsdyna_single_node_OpenMP_single_precision.bash)  
+[ANSYS_lsdyna_single_node_OpenMP_double_precision.bash]( https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_OpenMP_double_precision.bash)  
+[ANSYS_lsdyna_single_node_MPI_single_precision.bash](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_MPI_single_precision.bash)  
+[ANSYS_lsdyna_single_node_MPI_double_precision.bash](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_MPI_double_precision.bash)  
 
 All of these examples use the ANSYS example 'VM-LSDYNA-IMPACT-002'  
 "Tensile Elastic Wave Analysis in a 3D Split-Hopkinson Pressure Bar"  
