@@ -10,6 +10,7 @@ The examples are elementary and are meant to demonstrate CCR-specific configurat
 - `nextflow.config` - CCR-specific Slurm configuration for running Nextflow processes.
 - `container-test.nf` - Initial example of running a Nextflow process with a Docker Hub container through Apptainer.
 - `container.config` - Slurm and Apptainer configuration used for the initial container test.
+- `nextflow.bash` - A sample Slurm script to run the `main.nf` workflow via a batch job.
 
 > [!Important]
 > Nextflow should be launched from within a Slurm allocation via an interactive or batch job rather than directly from a login node.
