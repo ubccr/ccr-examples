@@ -43,12 +43,12 @@ Workbench (GUI)      == /opt/ansys_inc/v261/Framework/bin/Linux64/runwb2
 ## GUI ANSYS Applications
 
 To run the GUI version of an application, use the [CCR OnDemand portal](https://ondemand.ccr.buffalo.edu).  
-Most of the GUI applications require a GPU to proveide GLX graphic support, as
+Most of the GUI applications require a GPU to provide GLX graphic support, as
 shown in the example below.  
 
 Open a browser window to our [OnDemand portal](https://ondemand.ccr.buffalo.edu)
 and start a session with at least one GPU requested.  The first GPU will be
-used for VirtualGL graohics acceleration.  
+used for VirtualGL graphics acceleration.  
 > [!NOTE]
 > If you request more than one GPU see the [CUDA section below](#graphics-acceleration-and-cuda-with-multiple-gpus)
 
@@ -57,7 +57,7 @@ For example:
 [UB-HPC & Faculty Cluster Desktop]
 
 Cluster: UB-HPC  
-Slurm Account: [Your Slurm account]  
+Slurm Account: [SlurmAccountName]  
 Partition: [general-compute]  
 Quality of Service: [general-compute]  
 Number of Hours Requested: 4  
@@ -154,8 +154,8 @@ export CUDA_VISIBLE_DEVICES=0
 ```
 
 Note that, unfortunately, not all programs respect this value, but generally
-the programs that don't will have command line option to specify the usable
-GPUs.  Also, GPU 0 is the default first CUDA device, so this will still work for
+the programs that don't, will have command line option to specify the usable
+GPUs.  Also, GPU number 0 is the default first CUDA device, so this will still work for
 single CUDA GPU workloads that ignore `CUDA_VISIBLE_DEVICES`
 
 

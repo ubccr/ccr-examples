@@ -12,7 +12,7 @@ UB provides an educational license for ANSYS.  The license is for
 All the [examples](./EXAMPLES.md) use the academic license file.
 
 
-CCR providses a couple of pre-built ANSYS container:
+CCR provides a couple of pre-built ANSYS containers:
 
 ANSYS release 2026 R1 - installed from CD (no service packs applied)
 
@@ -38,8 +38,12 @@ in an ANSYS container.
 
 ## Sample Slurm scripts
 
-[ANSYS LS-DYNA example batch script](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_MPI.bash)  
-[ANSYS LS-DYNA example batch script](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_OpenMP.bash)  
+[ANSYS LS-DYNA MPI single precision example batch script](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_MPI_single_precision.bash)  
+[ANSYS LS-DYNA MPI double precision example batch script](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_MPI_double_precision.bash)
+[ANSYS LS-DYNA OpenMP single precision example batch script](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node__OpenMP_single_precision.bash)
+[ANSYS LS-DYNA OpenMP double precision example batch script](https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node__OpenMP_double_precision.bash)
+
+See [SLURM_EXAMPLES.md](./SLURM_EXAMPLES.md) for information on using these scripts.
 
 
 ## Documentation Resources

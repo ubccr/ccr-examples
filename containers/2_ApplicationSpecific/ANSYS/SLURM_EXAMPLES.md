@@ -1,6 +1,6 @@
 # ANSYS Container LSDYNA Slurm Exmaples
 
-CCR provides founr Slurm example sctips to run LSDYNA from our ANSYS container buld.
+CCR provides four Slurm example scripts to run LSDYNA from our ANSYS container build.
 
 [ANSYS_lsdyna_single_node_OpenMP_single_precision.bash]curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/[ANSYS_lsdyna_single_node_OpenMP_single_precision.bash)  
 [ANSYS_lsdyna_single_node_OpenMP_double_precision.bash]curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/ANSYS_lsdyna_single_node_OpenMP_double_precision.bash)  
@@ -17,7 +17,7 @@ To run any of these examples, download the example zip file:
 curl -LO https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/ANSYS/VM-LSDYNA-IMPACT-002.zip
 ```
 
-All the example Slurm script have a similar format.  
+All the example Slurm scripts have a similar format.  
 You will need to change the SLURM cluster, partition, qos and account; then
 change the "[YourGroupName]" in the "export PROJECTS_DIR=[...]" line in the
 Slurm script you wish to run.
@@ -61,8 +61,8 @@ Sample output:
 > Submitted batch job 27065153 on cluster ub-hpc
 > ```
 
-Once the job has completed the Slurm output for the LSDYNA run can be seen in
-the slurm-[job_id].out file, for exmaple:
+Once the job has completed, the Slurm output for the LSDYNA run can be seen in
+the slurm-[JobID].out file, for example:
 
 
 ```bash
