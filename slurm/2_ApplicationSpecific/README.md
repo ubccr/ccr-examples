@@ -14,6 +14,8 @@ This directory contains batch scripts for a variety of applications that have sp
 | [Python](./python)                      | The Python directory includes examples bash scripts and Python functions for [serial](./python/serial) Python job, with multithreaded and GPU examples coming soon |
 | [R - Statistical Computing Application](./R)  | R example using RNA-seq data for testing and differential gene expression analysis |
 | [GROMACS](./GROMACS)                    | Example GROMACS Slurm job with different CPU, GPU configurations |
+| [Nextflow](./Nextflow)                  | Example Nextflow workflows executed via an interactive job, submitted as batch job, and within a container |
+| [LAMMPS](./LAMMPS)                      | Elementary LAMMPS example run with an input file via a Slurm batch job |
 
 ## Additional Information
 
