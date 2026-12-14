@@ -13,7 +13,7 @@ The examples are elementary and are meant to demonstrate CCR-specific configurat
 - `nextflow.bash` - A sample Slurm script to run the `main.nf` workflow via a batch job.
 
 > [!Important]
-> Nextflow should be launched from within a Slurm allocation via an interactive or batch job rather than directly from a login node.
+> Nextflow should be launched from within a Slurm allocation via an interactive or batch job rather than directly from a login node. See CCR docs for more info on [running jobs on the clusters](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#running-applications-on-the-clusters).
 
 ### Nextflow Configuration Files
 

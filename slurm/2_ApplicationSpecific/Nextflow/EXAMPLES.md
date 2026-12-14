@@ -4,7 +4,7 @@ This documentation provides example Nextflow workflows that can be executed thro
 
 ## Interactive Job
 
-If you need to monitor or interact with the workflow while it is running, an interactive job is recommended. To launch Nextflow interactively, first request an interactive Slurm job with limited resources from a login node:
+If you need to monitor or interact with the workflow while it is running, an interactive job is recommended. To launch Nextflow interactively, first request an interactive Slurm job with limited resources from a login node. See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission).
 
 ```bash
 salloc --cluster=[cluster] --partition=[partition] --qos=[qos] --account=[SlurmAccountName] --time=01:00:00
@@ -69,8 +69,7 @@ process CONTAINER_TEST {
 For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README's](./README.md#ccr-specific-container-configuration) container section to update your configuration files accordingly.
 
 > [!IMPORTANT]
-> Apptainer is not available on the CCR login nodes and the compile nodes may not provide enough resources for you to build a container.  We recommend requesting an interactive job on a compute node to conduct this build process.<br/>
-> See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission). Before running the example, replace the placeholder Slurm cluster, account, partition, and QOS placeholders with values appropriate for your CCR account.  Refer to the [placeholder section](https://github.com/ubccr/ccr-examples#placeholders) of this repository for more information.
+> Apptainer is not available on the CCR login nodes and the compile nodes may not provide enough resources for you to build a container.  We recommend requesting an interactive job on a compute node to conduct this build process.
 
 Using the debug partition is a quick way to get a compute node for less than 1 hour:  
 ```
