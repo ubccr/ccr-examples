@@ -13,7 +13,7 @@
 #SBATCH --account=[SlurmAccountName]
 
 ##   Job runtime limit. Format- dd:hh:mm
-#SBATCH --time=00:01:00
+#SBATCH --time=01:00:00
 
 ##   Refer to DOCUMENTATION for details on the next four directives
 
