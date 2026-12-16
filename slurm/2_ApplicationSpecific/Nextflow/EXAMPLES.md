@@ -2,6 +2,8 @@
 
 This documentation provides example Nextflow workflows that can be executed through an interactive job, submitted as batch jobs, or run with containers. This file extends the [CCR Configured Nextflow Workflows README](./README.md). For more information, please refer to it. 
 
+When a workflow is executed, Nextflow automatically creates a `work/` directory containing a uniquely named subdirectory for each process defined inside your workflow (`.nf` file). These individual task directories contain input, output, log files, generated scripts, cache, etc. produced and used during the task execution. For more information, please refer to the official [Nextflow documentation on the Work directory](https://docs.seqera.io/nextflow/cache-and-resume#work-directory).
+
 ## Interactive Job
 
 If you need to monitor or interact with the workflow while it is running, an interactive job is recommended. To launch Nextflow interactively, first request an interactive Slurm job with limited resources from a login node. See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission).
@@ -36,6 +38,9 @@ nextflow run main.nf
 ```
 
 Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](./nextflow.config) which spawns additional jobs.  Please refer to [CCR's job monitoring documentation](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#monitoring-jobs) for details on proper job monitoring.
+
+> [!Warning]
+> Be sure to exit out of your interactive job when your work is done. This cancels the job and frees up the compute node for others.
 
 ## Batch Job
 
@@ -75,6 +80,9 @@ Here we'll demonstrate launching containers with Nextflow using an interactive j
 ```
 salloc --cluster=ub-hpc --partition=debug --qos=debug --account=[SlurmAccountName] --mem=16GB --time=01:00:00
 ```
+
+> [!Note]
+> We've found using containers with Nextflow requires a larger memory request than other workflows might. In our simple demonstration, we're asking for 16GB of RAM. However, please [monitor your jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#monitoring-jobs) to determine the requirements for your workflow.
 
 Sample output:
 ```
