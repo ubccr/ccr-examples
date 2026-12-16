@@ -35,7 +35,7 @@ You can then launch the provided workflow ([`main.nf`](./main.nf)) from the comp
 nextflow run main.nf
 ```
 
-Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](./nextflow.config) which spawns additional jobs.
+Nextflow itself runs inside the interactive allocation, while individual workflow processes are submitted to Slurm according to the resource settings defined in [`nextflow.config`](./nextflow.config) which spawns additional jobs.  Please refer to [CCR's job monitoring documentation](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#monitoring-jobs) for details on proper job monitoring.
 
 ## Batch Job
 
@@ -69,9 +69,9 @@ process CONTAINER_TEST {
 For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README's](./README.md#ccr-specific-container-configuration) container section to update your configuration files accordingly.
 
 > [!IMPORTANT]
-> Apptainer is not available on the CCR login nodes and the compile nodes may not provide enough resources for you to build a container.  We recommend requesting an interactive job on a compute node to conduct this build process.
+> Apptainer for Nextflow workflows is only available on CCR's compute nodes.  Please use with either an interactive job or batch job as demonstrated above.
 
-Using the debug partition is a quick way to get a compute node for less than 1 hour:  
+Here we'll demonstrate launching containers with Nextflow using an interactive job.  Using the debug partition is a quick way to get a compute node for less than 1 hour:  
 ```
 salloc --cluster=ub-hpc --partition=debug --qos=debug --account=[SlurmAccountName] --mem=16GB --time=01:00:00
 ```
@@ -89,6 +89,7 @@ CCRusername@[NodeID]:~$
 Once allocated and configured, launch the provided container workflow ([`container-test.nf`](./container-test.nf)) with the container configuration file ([`container.config`](./container.config)):
 
 ```
+module load nextflow/[version]
 nextflow run container-test.nf -c container.config
 ```
 
