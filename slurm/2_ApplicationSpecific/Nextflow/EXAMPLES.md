@@ -71,7 +71,7 @@ process CONTAINER_TEST {
 }
 ```
 
-For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README's](./README.md#ccr-specific-container-configuration) container section to update your configuration files accordingly.
+For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Please refer to the [CCR Configured Nextflow Workflows README's](./README.md#ccr-specific-container-configuration) container section to update the configuration file ([`container.config`](./container.config)) accordingly.
 
 > [!IMPORTANT]
 > Apptainer for Nextflow workflows is only available on CCR's compute nodes.  Please use with either an interactive job or batch job as demonstrated above.

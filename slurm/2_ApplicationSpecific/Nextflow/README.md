@@ -52,7 +52,7 @@ process {
 ```
 #### CCR-specific Container Configuration
 
-For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Add the following Apptainer settings to the configuration file [(`container.config`)](container.config) before defining the Slurm executor and resource requirements:
+For Nextflow workflows that use containers on CCR, Apptainer must be enabled and configured. Add the following Apptainer settings to your configuration file before defining the Slurm executor and resource requirements:
 
 ```
 apptainer.enabled = true
