@@ -47,7 +47,7 @@ Most of the GUI applications require a GPU to provide GLX graphic support, as
 shown in the example below.  
 
 Open a browser window to our [OnDemand portal](https://ondemand.ccr.buffalo.edu)
-and start a session with at least one GPU requested.  The first GPU will be
+and start a session with at least one GPU requested.  The last GPU will be
 used for VirtualGL graphics acceleration.  
 > [!NOTE]
 > If you request more than one GPU see the [CUDA section below](#graphics-acceleration-and-cuda-with-multiple-gpus)
