@@ -29,6 +29,13 @@ Create a top level output directory
 mkdir -p ./output
 ```
 
+Set "PROJECTS_DIR" to the path to your projects directory
+e.g.
+
+```bash
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
+``
+
 Start the container, with the "./output" directory as the top level output
  directory "/output" inside the contianer.
 
@@ -36,8 +43,7 @@ Start the container, with the "./output" directory as the top level output
 apptainer shell \
  --writable-tmpfs \
  --bind /util:/util,/scratch:/scratch \
- --bind /vscratch/grp-[YourGroupName]:/vscratch/grp-[YourGroupName] \
- --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
+ --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
  --bind /util/software/data/OpenFold:/data \
  --bind /util/software/data/alphafold:/database \
  --bind /util/software/data/OpenFold/openfold_params:/opt/openfold/openfold/resources/openfold_params \
@@ -95,7 +101,7 @@ output directory; outside the container this is the directory:
 
 
 ```
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
+source /.singularity.d/runscript 
 mkdir -p /output/PDB_6KWC/pre-computed_alignments
 python3 "${OF_DIR}/run_pretrained_openfold.py" \
  --hhblits_binary_path "/opt/conda/bin/hhblits" \
@@ -159,7 +165,7 @@ Note: jackhmmer and nhmmer don't scale beyond 8 cores, henec the "--cpu" option
 is set to 8 rather than $(nproc)
 
 ```
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
+source /.singularity.d/runscript 
 mkdir -p /output/PDB_6KWC/without_pre-computed_alignments
 python3 "${OF_DIR}/run_pretrained_openfold.py" \
  --hhblits_binary_path "/opt/conda/bin/hhblits" \
@@ -319,6 +325,13 @@ Create an output directory
 mkdir -p ./output
 ```
 
+Set "PROJECTS_DIR" to the path to your projects directory
+e.g.
+
+```bash
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
+``
+
 Start the container, with the "./output" directory as the output directory.
 Note: You can change the /output mount: "--bind $(pwd)/output:/output" to use
 an alternate output directory
@@ -327,8 +340,7 @@ an alternate output directory
 apptainer shell \
  --writable-tmpfs \
  --bind /util:/util,/scratch:/scratch \
- --bind /vscratch/grp-[YourGroupName]:/vscratch/grp-[YourGroupName] \
- --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
+ --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
  --bind /util/software/data/OpenFold:/data \
  --bind /util/software/data/alphafold:/database \
  --bind /util/software/data/OpenFold/openfold_params:/opt/openfold/openfold/resources/openfold_params \
@@ -365,7 +377,7 @@ with multiple runs.  If you use the same seed for multiple runs you should
 generate the same loss values (this can be used for reproducibility.)
 
 ```
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
+source /.singularity.d/runscript 
 mkdir -p /output/PDB/2021-10-10/
 python3 "${OF_DIR}/train_openfold.py" \
  --train_chain_data_cache_path "/data/pdb_data/data_caches/chain_data_cache.json" \
@@ -481,7 +493,7 @@ Restarted the training from the checkpoint, using the checkpoint file
 "/output/PDB/2021-10-10/checkpoints/0-1250.ckpt"
 
 ```
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
+source /.singularity.d/runscript 
 python3 "${OF_DIR}/train_openfold.py" \
  --train_chain_data_cache_path "/data/pdb_data/data_caches/chain_data_cache.json" \
  --template_release_dates_cache_path "/data/pdb_data/data_caches/mmcif_cache.json" \

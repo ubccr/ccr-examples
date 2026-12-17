@@ -29,6 +29,9 @@
 ## change to the OpenFold directory
 cd /projects/academic/[YourGroupName]/OpenFold
 
+# Set "PROJECTS_DIR" to the path to your projects directory
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
+
 ## Make sure the top output directory exist
 mkdir -p ./output
 
@@ -41,8 +44,7 @@ then
   exec apptainer run \
    --writable-tmpfs \
    --bind /util:/util,/scratch:/scratch \
-   --bind /vscratch/grp-[YourGroupName]:/vscratch/grp-[YourGroupName] \
-   --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
+   --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
    --bind /util/software/data/OpenFold:/data \
    --bind /util/software/data/alphafold:/database \
    --bind /util/software/data/OpenFold/openfold_params:/opt/openfold/openfold/resources/openfold_params \
@@ -52,10 +54,11 @@ then
    OpenFold-$(arch).sif \
     bash "$(scontrol show job $SLURM_JOB_ID | awk -F= '/Command=/{print $2}')"
 fi
-# Inside the container - OpenFold setup:
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
 ###############################################################################
 
+#
+# Inside the container
+#
 # You can run the same OpenFold commands you would run from
 # the "Apptainer> " prompt here:
 

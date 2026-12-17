@@ -12,7 +12,8 @@ From: nvcr.io/nvidia/pytorch:24.10-py3
   mkdir "${APPTAINER_ROOTFS}/scratch"
 
 %files
-  environment.yml /opt/openfold/environment.yml
+  "environment.yml" "/opt/openfold/environment.yml"
+  "stereo_chemical_props.txt" "/opt/openfold/openfold/resources/stereo_chemical_props.txt"
 
 %arguments
     SLURMTMPDIR=""
@@ -120,8 +121,6 @@ From: nvcr.io/nvidia/pytorch:24.10-py3
   # cuda-bindings 13.0.0 introduced a breaking change - cuda.cudart was
   # replaced by cuda.bindings.runtime
   sed -E -i '/^[[:space:]]*import[[:space:]]+cuda\.cudart/s/cuda\.cudart/cuda.bindings.runtime/' ./openfold/utils/tensorrt_lazy_compiler.py
-  wget -q -P /opt/openfold/openfold/resources \
-    https://git.scicore.unibas.ch/schwede/openstructure/-/raw/7102c63615b64735c4941278d92b554ec94415f8/modules/mol/alg/src/stereo_chemical_props.txt
   python3 setup.py install
 
 %environment

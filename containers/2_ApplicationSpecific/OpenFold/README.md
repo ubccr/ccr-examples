@@ -43,11 +43,12 @@ Change to your OpenFold directory
 cd /projects/academic/[YourGroupName]/OpenFold
 ```
 
-Download the OpenFold build files, Openfold.def and environment.yml to this directory
+Download the OpenFold build files, Openfold.def, environment.yml and stereo_chemical_props.txt to this directory
 
 ```
-curl -L -o OpenFold.def https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/OpenFold.def
-curl -L -o environment.yml https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/environment.yml
+curl -LO https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/OpenFold.def
+curl -LO https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/environment.yml
+curl -LO https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/stereo_chemical_props.txt
 ```
 
 Sample output:
@@ -59,6 +60,9 @@ Sample output:
 >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
 >                                  Dload  Upload   Total   Spent    Left  Speed
 > 100   767  100   767    0     0  11406      0 --:--:-- --:--:-- --:--:-- 11447
+>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+>                                  Dload  Upload   Total   Spent    Left  Speed
+> 100  1072  100  1072    0     0   9010      0 --:--:-- --:--:-- --:--:--  9162
 > ```
 
 3. Build your container
@@ -89,13 +93,17 @@ Sample truncated output:
 
 ## Running the container
 
-Start an interactive job with a single GPU e.g.
+Start an interactive job with a single GPU  
 NOTE: OpenFold Inference only uses one GPU
 
 ```
+export SBATCH_ACCOUNT="[SlurmAccountName]"
+```
+
+```
 salloc --cluster=ub-hpc --partition=general-compute --qos=general-compute \
- --account="[SlurmAccountName]" --mem=128GB --nodes=1 --cpus-per-task=1 \
- --tasks-per-node=12 --gpus-per-node=1 --time=05:00:00
+ --mem=128GB --nodes=1 --cpus-per-task=1 --tasks-per-node=12 \
+ --gpus-per-node=1 --time=05:00:00
 ```
 
 Change to your OpenFold directory
@@ -111,14 +119,20 @@ mkdir -p "./output"
 mkdir -p "${HOME}/.triton/autotune"
 ```
 
+Set "PROJECTS_DIR" to the path to your projects directory
+e.g.
+
+```bash
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
+```
+
 ...then start the OpenFold container instance
 
 ```
 apptainer shell \
  --writable-tmpfs \
  --bind /util:/util,/scratch:/scratch \
- --bind /vscratch/grp-[YourGroupName]:/vscratch/grp-[YourGroupName] \
- --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
+ --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
  --bind /util/software/data/OpenFold:/data \
  --bind /util/software/data/alphafold:/database \
  --bind /util/software/data/OpenFold/openfold_params:/opt/openfold/openfold/resources/openfold_params \
@@ -133,7 +147,7 @@ All the following commands are run from the "Apptainer> " prompt
 Verify OpenFold is installed:
 
 ```
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
+source /.singularity.d/runscript 
 python3 "${OF_DIR}/train_openfold.py" --help
 ```
 

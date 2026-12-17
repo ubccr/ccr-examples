@@ -160,7 +160,6 @@ mkdir -p ${HOME}/.triton/autotune
 apptainer shell \
  --writable-tmpfs \
  --bind /util:/util,/scratch:/scratch \
- --bind /vscratch/grp-[YourGroupName]:/vscratch/grp-[YourGroupName] \
  --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
  --bind /util/software/data/OpenFold:/data \
  --bind /util/software/data/alphafold:/database \
