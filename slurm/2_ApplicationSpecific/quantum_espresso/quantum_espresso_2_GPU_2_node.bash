@@ -94,8 +94,8 @@ TIMESTAMP="$(date "+%F_%T")"
 OUTFILE="${SLURM_SUBMIT_DIR}/${BASE}_${TIMESTAMP}.out"
 echo "OUTFILE=${OUTFILE}"
 
-# use Global Scratch for run files
-GS="/vscratch/[CCRgroupname]/QE/${TIMESTAMP}"
+# Set up a global scratch space for run files
+GS="/projects/academis/[CCRgroupname]/QE/${TIMESTAMP}_${SLURM_JOB_ID}"
 mkdir -p "${GS}"
 sed -E -i "/^[[:space:]]*outdir/s|^([[:space:]]*).*$|\1outdir = '${GS}'|" "${INFILE}"
 
