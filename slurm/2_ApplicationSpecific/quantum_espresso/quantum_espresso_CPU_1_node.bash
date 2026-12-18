@@ -18,14 +18,14 @@
 #SBATCH --time=01:00:00
 #SBATCH --nodes=1
 ## One MPI task per core
-#SBATCH --ntasks-per-node=64
+#SBATCH --ntasks-per-node=4
 #SBATCH --cpus-per-task=1
 #SBATCH --exclusive
 
 module load ccrsoft/2023.01
 
 # CPU version
-module load gcc/11.2.0 openmpi/4.1.1 quantumespresso/7.1 ucx/1.13.1
+module load gcc/11.2.0 openmpi/4.1.1 quantumespresso/7.1
 
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 
@@ -49,8 +49,8 @@ echo "OUTFILE=${OUTFILE}"
 sed -E -i "/^[[:space:]]*outdir/s|^([[:space:]]*).*$|\1outdir = '${SLURMTMPDIR}'|" "${INFILE}"
 
 # OpenMPI environment variables for PMIx over shared memory
-export OMPI_MCA_pml=ucx && export OMPI_MCA_btl="self,vader"
-export PMIX_MCA_psec=native && export PMIX_MCA_gds=hash
+export OMPI_MCA_pml="ob1" && export OMPI_MCA_btl="self,vader"
+export PMIX_MCA_psec="native" && export PMIX_MCA_gds="hash"
 
 # Run Quantum ESPRESSO
 srun --mpi=pmix pw.x -in "${INFILE}" > "${OUTFILE}"
