@@ -25,17 +25,10 @@ This example requests an H100 GPU node connected to the "EMERALD-RAPIDS-IB"
 Infiniband network."
 
 
-For the single node examples, replace "[CCRgroupname]" in the "CONTAINER_DIR=" line:
+Replace "[CCRgroupname]" in the "PROJECTS_DIR=" line
 
 ```
-CONTAINER_DIR="/projects/academic/[CCRgroupname]/QE"
-```
-
-For the multi node examples ALSO replace "[CCRgroupname]" in the
-"GS" Global Scratch line:
-
-```
-GS="/vscratch/[CCRgroupname]/QE/${TIMESTAMP}"
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
 ```
 
 ## Quantum ESPRESSO Slurm script examples

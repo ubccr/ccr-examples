@@ -24,15 +24,18 @@
 ## Note: Use "--exclusive" for shared memory/shared namespace with apptainer
 #SBATCH --exclusive
 
-## CONTAINER_DIR == directory with the Quantum ESPRESSO container image
-CONTAINER_DIR="/projects/academic/[CCRgroupname]/QE"
+# Set "PROJECTS_DIR" to the path to your projects directory
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
 
 qe_version="7.3.1"
 
+## CONTAINER_DIR == directory with the Quantum ESPRESSO container image
+CONTAINER_DIR="${PROJECTS_DIR}/QE"
 
 qe_url="docker://nvcr.io/hpc/quantum_espresso:qe-${qe_version}"
 container_image="quantum_espresso-${qe_version}-$(arch).sif"
 ## Fetch the Quantum ESPRESSO container, if necessary
+mkdir -p "${CONTAINER_DIR}"
 pushd "${CONTAINER_DIR}" > /dev/null
 if ! test -f "${container_image}"
 then
@@ -100,8 +103,7 @@ srun --mpi=pmix \
  --export=ALL \
  apptainer exec \
  --bind /util:/util,/scratch:/scratch \
- --bind /vscratch/grp-[YourGroupName]:/vscratch/grp-[YourGroupName] \
- --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
+ --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
  --sharens \
  --nv \
  "${CONTAINER_DIR}/${container_image}" \
