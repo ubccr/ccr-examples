@@ -52,8 +52,9 @@ Download the OpenFold ARM64 build files, OpenFold-aarch64.def and
 environment-aarch64.yml, to this directory
 
 ```
-curl -L -o OpenFold-aarch64.def https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/OpenFold-aarch64.def
-curl -L -o environment-aarch64.yml https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/environment-aarch64.yml
+curl -LO https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/OpenFold-aarch64.def
+curl -LO https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/environment-aarch64.yml
+curl -LO https://raw.githubusercontent.com/tonykew/ccr-examples/refs/heads/OpenFold/containers/2_ApplicationSpecific/OpenFold/stereo_chemical_props.txt
 ```
 
 Sample output:
@@ -65,6 +66,9 @@ Sample output:
 >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
 >                                  Dload  Upload   Total   Spent    Left  Speed
 > 100   574  100   574    0     0   3128      0 --:--:-- --:--:-- --:--:--  3136
+>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+>                                  Dload  Upload   Total   Spent    Left  Speed
+> 100  1072  100  1072    0     0   9010      0 --:--:-- --:--:-- --:--:--  9162
 > ```
 
 Set the apptainer cache dir:
