@@ -13,7 +13,7 @@ From: nvcr.io/nvidia/pytorch:24.10-py3
 
 %files
   "environment.yml" "/opt/openfold/environment.yml"
-  "stereo_chemical_props.txt" "/opt/openfold/openfold/resources/stereo_chemical_props.txt"
+  "stereo_chemical_props.txt" "/opt/stereo_chemical_props.txt"
 
 %arguments
     SLURMTMPDIR=""
@@ -121,6 +121,24 @@ From: nvcr.io/nvidia/pytorch:24.10-py3
   # cuda-bindings 13.0.0 introduced a breaking change - cuda.cudart was
   # replaced by cuda.bindings.runtime
   sed -E -i '/^[[:space:]]*import[[:space:]]+cuda\.cudart/s/cuda\.cudart/cuda.bindings.runtime/' ./openfold/utils/tensorrt_lazy_compiler.py
+
+  #
+  # Selected lines from "scripts/install_third_party_dependencies.sh"
+  #
+  # The download link for stereo_chemical_props.txt has issues:
+  ## wget -q -P /opt/openfold/openfold/resources \
+  ##  https://git.scicore.unibas.ch/schwede/openstructure/-/raw/7102c63615b64735c4941278d92b554ec94415f8/modules/mol/alg/src/stereo_chemical_props.txt
+  mv "/opt/stereo_chemical_props.txt" "/opt/openfold/openfold/resources/stereo_chemical_props.txt"
+  #
+  mkdir -p tests/test_data/alphafold/common
+  ln -rs openfold/resources/stereo_chemical_props.txt tests/test_data/alphafold/common
+  gunzip -c tests/test_data/sample_feats.pickle.gz > tests/test_data/sample_feats.pickle
+  echo "Download CUTLASS, required for Deepspeed Evoformer attention kernel"
+  git clone https://github.com/NVIDIA/cutlass --branch v3.6.0 --depth 1
+  export CUTLASS_PATH="/opt/openfold/cutlass"
+  export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${CUTLASS_PATH}/lib"
+  export KMP_AFFINITY="none"
+
   python3 setup.py install
 
 %environment
@@ -130,8 +148,11 @@ From: nvcr.io/nvidia/pytorch:24.10-py3
   export OF_DIR="/opt/openfold"
   export LD_LIBRARY_PATH="${CONDA_PREFIX}/lib:/usr/local/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
   export PYTHONPATH="${OF_DIR}:/opt/conda/lib/python3.10/site-packages${PYTHONPATH:+:${PYTHONPATH}}"
-  export PATH="${CONDA_PREFIX}/bin:${PATH}"
   export PYTHONWARNINGS="ignore::DeprecationWarning,ignore::FutureWarning"
+  export PATH="${CONDA_PREFIX}/bin:${PATH}"
+  export CUTLASS_PATH="/opt/openfold/cutlass"
+  export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${CUTLASS_PATH}/lib"
+  export KMP_AFFINITY="none"
 
 %runscript
   #!/bin/bash
