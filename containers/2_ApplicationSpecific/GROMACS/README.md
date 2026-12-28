@@ -9,14 +9,14 @@ The container supports nvidia GPUs, but is limited to a single node.
 
 nvidia gromacs containers are available from [nvidia's NGC repository](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/gromacs)
 
-To Download the container, with apptainer, we start an interactive Slurm job.
+To Download the container, with apptainer, we start an interactive Slurm job. See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission).
 e.g.
 
 ```
 salloc --cluster=ub-hpc --partition=debug --qos=debug --mem=0 --exclusive --time=01:00:00
 ```
 
-sample outout:
+Sample output:
 
 > ```
 > salloc: Pending job allocation [JobID]
@@ -33,14 +33,14 @@ Set the directory for container images e.g.
 CONTAINER_DIR="/projects/academic/[CCRgroupname]/Containers"
 ```
 
-The most recent version of GROMANS from NGC, at the time of writing, is
+The most recent version of GROMACS from NGC, at the time of writing, is
 "v2026.2" so we set an environment variable for that version tag:
 
 ```bash
 GROMACS_TAG="v2026.2"
 ```
 
-The following will download the continer into the ${CONTAINER_DIR} directory
+The following will download the container into the ${CONTAINER_DIR} directory
 
 ```bash
 container_image="GROMACS-${GROMACS_TAG}-CUDA-$(arch).sif"
@@ -89,16 +89,16 @@ Sample abridged output:
 
 
 GROMACS can generate .xvg files.
-If you with to plot these files, you can build a grace container, which includes
+If you wish to plot these files, you can build a grace container, which includes
 "xmgrace" which you can use in CCR's [OnDemand portal](https://ondemand.ccr.buffalo.edu)
 
 This is NOT required to use nvidia's GROMACS container.  The sample Slurm
-scrtips do NOT need this.
+scripts do NOT need this.
 
 
 ## Building a container with grace/xmgrace
 
-Within the curent Slurm job
+Within the current Slurm job
 
 Change to your build directory
 e.g.
@@ -123,7 +123,7 @@ export APPTAINER_CACHEDIR="${APPTAINER_CACHEDIR:-${SLURMTMPDIR}/apptainer}"
 mkdir -p "${APPTAINER_CACHEDIR}"
 ```
 
-Download the .def file
+Download the provided grace definition file ([`grace.def`](./grace.def))
 
 ```bash
 curl -L -o "grace.def" "https://raw.githubusercontent.com/ubccr/ccr-examples/refs/heads/main/containers/2_ApplicationSpecific/GROMACS/grace.def"

@@ -1,10 +1,11 @@
 # GROMACS Examples
 
 
-This example used one of the GROMACS test bemchmarks from [OpenBenchmarking.org](https://openbenchmarking.org/test/pts/gromacs)
+This example used one of the GROMACS test benchmarks from [OpenBenchmarking.org](https://openbenchmarking.org/test/pts/gromacs)
 specifically: https://ftp.gromacs.org/pub/benchmarks/water_GMX50_bare.tar.gz
 
-Start an interactive Slurm job on a single node with a GPU, e.g.
+Start an interactive Slurm job on a single node with a GPU. See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission).
+For example:
 
 ```bash
 salloc --cluster=ub-hpc --partition=debug --qos=debug --mem=0 --exclusive --gpus-per-node=1 --time=01:00:00
@@ -58,7 +59,7 @@ Expected output:
 > Apptainer> 
 > ```
 
-All the commands from here, withing this terminal window, are run from the
+All the commands from here, within this terminal window, are run from the
 "Apptainer> " prompt
 
 Source the startup script to add "gmx" to the PATH
@@ -73,7 +74,7 @@ Sample output:
 > CCRusername@cpn-c04-33:/projects/academic/[YourGroupName]/GROMACS$ 
 > ```
 
-Fetch the tarball for this exmaple:
+Fetch the tarball for this example:
 
 ```bash
 curl -LO https://ftp.gromacs.org/pub/benchmarks/water_GMX50_bare.tar.gz
@@ -105,7 +106,7 @@ Sample abriged output:
 > water-cut1.0_GMX50_bare/0048/rf.mdp
 > ```
 
-Chanage to the "water-cut1.0_GMX50_bare/" directory
+Change to the "water-cut1.0_GMX50_bare/0000.96/" directory
 
 ```bash
 cd ./water-cut1.0_GMX50_bare/0000.96/
@@ -149,7 +150,7 @@ This generates two files:
 ls -l bench.tpr mdout.mdp 
 ```
 
-Ssample output:
+Sample output:
 
 > ```
 > -rw-rw-r-- 1 [CCRusername] nogroup 27096 Oct 28 10:01 bench.tpr
@@ -242,7 +243,7 @@ then
 
 ```bash
 apptainer run \
- -B /projects:/projects,/scratch:/scratch,/util:/util,/vscratch:/vscratch \
+ -B /projects:/projects,/scratch:/scratch,/util:/util \
  "${CONTAINER_DIR}/grace-$(arch).sif" \
  xmgrace "potential.xvg"
 ```
