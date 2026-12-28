@@ -239,14 +239,23 @@ Set the directory for container images e.g.
 CONTAINER_DIR="/projects/academic/[CCRgroupname]/Containers"
 ```
 
+...and set "PROJECTS_DIR" to the path to your projects directory
+e.g.
+
+```bash
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
+```
+
 then
 
 ```bash
 apptainer run \
- -B /projects:/projects,/scratch:/scratch,/util:/util \
+ --bind "/util":"/util","/scratch":"/scratch" \
+ --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
  "${CONTAINER_DIR}/grace-$(arch).sif" \
  xmgrace "potential.xvg"
 ```
+
 Please exit the OnDemand session once you are done:
 [Applications] [Log Out] [Log Out]
 Then close the browser window
