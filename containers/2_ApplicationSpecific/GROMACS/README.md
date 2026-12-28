@@ -10,7 +10,7 @@ The container supports nvidia GPUs, but is limited to a single node.
 nvidia gromacs containers are available from [nvidia's NGC repository](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/gromacs)
 
 To Download the container, with apptainer, we start an interactive Slurm job. See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission).
-e.g.
+The following "salloc" example is for an x86_64 node, for an ARM64 build replace "debug" with "arm64"
 
 ```
 salloc --cluster=ub-hpc --partition=debug --qos=debug --mem=0 --exclusive --time=01:00:00
@@ -78,7 +78,7 @@ Sample abridged output:
 > 
 > Executable:   /usr/local/gromacs/avx2_256/bin/gmx
 > Data prefix:  /usr/local/gromacs/avx2_256
-> Working dir:  /projects/academin/[YourGroupName]/GROMACS
+> Working dir:  /projects/academic/[YourGroupName]/GROMACS
 > [...]
 > CUDA targets:        75;80;86;90;75-virtual;80-virtual;86-virtual;90-virtual
 > CUDA driver:         0.0
