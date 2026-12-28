@@ -5,7 +5,6 @@ From: nvcr.io/nvidia/pytorch:26.03-py3
   org.opencontainers.image.authors OpenFold Team
   org.opencontainers.image.source https://github.com/aqlaboratory/openfold
   org.opencontainers.image.licenses Apache License 2.0
-  org.opencontainers.image.base.name nvcr.io/nvidia/pytorch:25.11-py3
 
 %setup
   # create mountpoint for /scratch during the build (for ${SLURMTMPDIR})

@@ -158,13 +158,20 @@ mkdir -p ./output
 mkdir -p ${HOME}/.triton/autotune
 ```
 
+Set "PROJECTS_DIR" to the path to your projects directory
+e.g.
+
+```bash
+export PROJECTS_DIR="/projects/academic/[YourGroupName]"
+```
+
 ...then start the OpenFold container instance
 
 ```
 apptainer shell \
  --writable-tmpfs \
  --bind /util:/util,/scratch:/scratch \
- --bind /projects/academic/[YourGroupName]:/projects/academic/[YourGroupName] \
+ --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
  --bind /util/software/data/OpenFold:/data \
  --bind /util/software/data/alphafold:/database \
  --bind /util/software/data/OpenFold/openfold_params:/opt/openfold/openfold/resources/openfold_params \
@@ -185,7 +192,7 @@ All the following commands are run from the "Apptainer> " prompt
 Verify OpenFold is installed:
 
 ```
-export TRITON_CACHE_DIR="${SLURMTMPDIR}"
+source /.singularity.d/runscript 
 python3 "${OF_DIR}/train_openfold.py" --help
 ```
 
