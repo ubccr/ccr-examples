@@ -88,13 +88,15 @@ Sample abridged output:
 > ```
 
 
-GROMACS can generate .xvg files.
-If you wish to plot these files, you can build a grace container, which includes
-"xmgrace" which you can use in CCR's [OnDemand portal](https://ondemand.ccr.buffalo.edu)
+GROMACS can generate .xvg files.  
+If you wish to plot these files, you can use a grace container which includes "xmgrace," which you can use in CCR's [OnDemand portal](https://ondemand.ccr.buffalo.edu)
 
 This is NOT required to use nvidia's GROMACS container.  The sample Slurm
 scripts do NOT need this.
 
+CCR procides grace containers for both x86_64 and ARM64: '/util/software/containers/$(arch)/grace-$(arch).sif'
+
+If these do not fit your needs, then following documentation shows how to build a grace container, 
 
 ## Building a container with grace/xmgrace
 
@@ -169,7 +171,11 @@ Sample output:
 > All Rights Reserved
 
 
-## Example Slurm Scripts
+## Examples
+
+[GROMACS and xmgrace Examples](./EXAMPLES.md) 
+
+### Example Slurm Scripts
 
 Provided in this repository are a couple of example GROMACS Slurm jobs.
 

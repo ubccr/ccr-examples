@@ -233,26 +233,20 @@ with "xmgrace"
 
 e.g. in an OnDemand terminal window
 
-Set the directory for container images e.g.
-
-```bash
-CONTAINER_DIR="/projects/academic/[CCRgroupname]/Containers"
-```
-
-...and set "PROJECTS_DIR" to the path to your projects directory
+set "PROJECTS_DIR" to the path to your projects directory
 e.g.
 
 ```bash
 export PROJECTS_DIR="/projects/academic/[YourGroupName]"
 ```
 
-then
+Then:
 
 ```bash
 apptainer run \
  --bind "/util":"/util","/scratch":"/scratch" \
  --bind "${PROJECTS_DIR}":"${PROJECTS_DIR}" \
- "${CONTAINER_DIR}/grace-$(arch).sif" \
+ "/util/software/containers/$(arch)/grace-$(arch).sif" \
  xmgrace "potential.xvg"
 ```
 
