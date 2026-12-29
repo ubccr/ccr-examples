@@ -16,6 +16,7 @@ Please refer to CCR's [container documentation](https://docs.ccr.buffalo.edu/en/
 | [CONDA](./conda)                     | Example CONDA container with steps for building and running via Apptainer |
 | [COMSOL](./COMSOL)                   | Example COMSOL containers, with or without MATLAB, including utilizing the COMSOL GUI |
 | [FDS](./fds)                         | FDS container example with an interactive job and a bash script |
+| [GROMACS](./GROMACS)                 | How to use nvidia's GROMACS container with interactive and Slurm examples |
 | [Juicer](./juicer)                   | Example of running the containerized version of Juicer at CCR using Apptainer |
 | [MATLAB](./MATLAB)                   | MATLAB container with steps for building and running via Apptainer and Slurm |
 | [Micro-C](./Micro-C)                 | Micro-C Pipeline container with steps for building and running via Apptainer |
