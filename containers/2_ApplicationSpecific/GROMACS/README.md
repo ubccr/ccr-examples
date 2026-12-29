@@ -1,13 +1,13 @@
-# Examples for using nvidia's GROMACS container
+# Examples for using NVIDIA's GROMACS container
 
 GROMACS is an open-source software suite for high-performance molecular dynamics and output analysis.
 
-The interactive and Slurm examples use nvidia's container.
-The container supports nvidia GPUs, but is limited to a single node.
+The interactive and Slurm examples use NVIDIA's container.
+The container supports NVIDIA GPUs, but is limited to a single node.
 
-## Download nvidia's GROMACS container
+## Download NVIDIA's GROMACS container
 
-nvidia gromacs containers are available from [nvidia's NGC repository](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/gromacs)
+NVIDIA GROMACS containers are available from [NVIDIA's NGC repository](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/gromacs)
 
 To Download the container, with apptainer, we start an interactive Slurm job. See CCR docs for more info on [running jobs](https://docs.ccr.buffalo.edu/en/latest/hpc/jobs/#interactive-job-submission).
 The following "salloc" example is for an x86_64 node, for an ARM64 build replace "debug" with "arm64"
@@ -91,12 +91,12 @@ Sample abridged output:
 GROMACS can generate .xvg files.  
 If you wish to plot these files, you can use a grace container which includes "xmgrace," which you can use in CCR's [OnDemand portal](https://ondemand.ccr.buffalo.edu)
 
-This is NOT required to use nvidia's GROMACS container.  The sample Slurm
+This is NOT required to use NVIDIA's GROMACS container.  The sample Slurm
 scripts do NOT need this.
 
-CCR procides grace containers for both x86_64 and ARM64: '/util/software/containers/$(arch)/grace-$(arch).sif'
+CCR provides grace containers for both x86_64 and ARM64: '/util/software/containers/$(arch)/grace-$(arch).sif'
 
-If these do not fit your needs, then following documentation shows how to build a grace container, 
+If these do not fit your needs, then the following documentation shows how to build a grace container.
 
 ## Building a container with grace/xmgrace
 
